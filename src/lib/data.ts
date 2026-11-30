@@ -126,6 +126,13 @@ export const butik = load(
   z.object({
     oppen: z.boolean(),
     meddelande: z.string().optional(),
+    kampanj: z
+      .object({
+        rubrik: z.string(),
+        text: z.string().optional(),
+        till: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'datum som ÅÅÅÅ-MM-DD'),
+      })
+      .optional(),
     stangt_meddelande: z.string(),
     namntryck_max: z.number().int().positive(),
     namntryck_info: z.string(),
