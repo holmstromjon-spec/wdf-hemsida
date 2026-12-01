@@ -18,7 +18,7 @@ const showChosen = `@supports selector(:has(*)) {
   <div class="container">
     <div class="finder-head">
       <h2 id="finder-title">Hitta din klass</h2>
-      <p class="muted">{pausat ? (pausat.text ?? pausat.rubrik) : 'Välj ålder eller dansstil så ser du veckans pass.'}</p>
+      {pausat ? pausat.text && <p class="muted">{pausat.text}</p> : <p class="muted">Välj ålder eller dansstil så ser du veckans pass.</p>}
     </div>
     {pausat && <p class="paused">{pausat.rubrik}</p>}
 

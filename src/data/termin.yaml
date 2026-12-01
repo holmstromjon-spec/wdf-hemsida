@@ -1,4 +1,6 @@
 # Terminsinformation som visas på Schema.
+# dold: true döljer rutan (mellan terminerna). Ta bort raden när nästa termins text är inlagd.
+dold: true
 rubrik: HÖSTTERMIN 2026
 notis: "(Observera att det synliga schemat är vårterminens schema och inte höstens)"
 punkter:

@@ -7,8 +7,7 @@
 # Mellan terminerna: schemat döljs på /schema/ och på startsidan, och den här texten visas i
 # stället. Ta bort hela blocket när det nya schemat ska synas (sedan Publicera på /admin/schema/).
 pausat:
-  rubrik: Nytt schema kommer vecka 3
-  text: Terminen är slut. Schemat för nästa termin publiceras här vecka 3.
+  rubrik: Schema publiceras här vecka 3
 
 veckoschema:
   intro: Detta är vårt ordinarie veckoschema och det gäller varje vecka under hela terminen

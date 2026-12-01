@@ -46,6 +46,8 @@ export const termin = load(
   'termin',
   terminRaw,
   z.object({
+    // true hides the term box on /schema/ (between terms).
+    dold: z.boolean().optional(),
     rubrik: z.string(),
     notis: z.string().optional(),
     punkter: z.array(z.string()),

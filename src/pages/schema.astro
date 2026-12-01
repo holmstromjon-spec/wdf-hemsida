@@ -13,15 +13,15 @@ import head from '../assets/images/galleri/dsc03371.jpg';
   <PageHead title="Schema" image={head} />
 
   <section class="section">
-    <div class="container term-grid">
-      <div class="stack">
+    <div class:list={['container', 'term-grid', { 'term-hidden': termin.dold }]}>
+      {!termin.dold && <div class="stack">
         <h2 class="h3">{termin.rubrik}</h2>
         {termin.notis && <p class="muted">{termin.notis}</p>}
         {termin.punkter.map((p) => <p>{p}</p>)}
         <dl class="dates">
           {termin.datum.map((d) => <div><dt class="small muted">{d.etikett}</dt><dd class="h4">{d.varde}</dd></div>)}
         </dl>
-      </div>
+      </div>}
       <div class="book on-dark stack">
         <h2 class="h3">Anmälan till våra kurser görs här »</h2>
         <p>{termin.anmalan_text}</p>
@@ -65,7 +65,10 @@ import head from '../assets/images/galleri/dsc03371.jpg';
   .dates { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.5rem !important; }
   .dates dd { margin: 0; }
   .book { padding: 2rem; border-radius: var(--radius); }
-  @media (min-width: 64rem) { .term-grid { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
+  @media (min-width: 64rem) { .term-grid:not(.term-hidden) { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
+  /* Term box hidden (termin.yaml: dold): only the booking box, centred. */
+  .term-hidden { justify-items: center; }
+  .term-hidden .book { max-width: 40rem; text-align: center; }
   .intro { margin: 0.5rem 0 2rem; }
   .paused { text-align: center; padding-block: 2rem; display: grid; gap: 1rem; justify-items: center; }
   .paused .lead { max-width: 40rem; margin: 0; }
