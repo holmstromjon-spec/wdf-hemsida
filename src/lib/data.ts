@@ -64,7 +64,12 @@ const Schemagrupp = z.object({
   ),
 });
 const Schemadel = z.object({ intro: z.string(), grupper: z.array(Schemagrupp) });
-const Schema = z.object({ veckoschema: Schemadel, tavlingsschema: Schemadel });
+const Schema = z.object({
+  veckoschema: Schemadel,
+  tavlingsschema: Schemadel,
+  // Between terms: the schedule is hidden on /schema/ and on the start page, and this text is shown.
+  pausat: z.object({ rubrik: z.string(), text: z.string().optional() }).optional(),
+});
 
 const schemaFil = load('schema', schemaRaw, Schema);
 
@@ -104,7 +109,7 @@ async function loadSchema() {
 type Schemagrupp = z.infer<typeof Schemagrupp>;
 const PUBLISHED_SCHEMA_URL = 'https://wilsondancefactory.se/schema.json';
 
-export const schema = await loadSchema();
+export const schema = { ...(await loadSchema()), pausat: schemaFil.pausat };
 
 const Prisrad = z.object({ namn: z.string(), pris: z.string(), info: z.string() });
 

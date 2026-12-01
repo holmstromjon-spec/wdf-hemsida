@@ -28,7 +28,9 @@ async function publishedLines(origin) {
   try {
     const res = await fetch(`${origin}/schema.json`, { signal: AbortSignal.timeout(5000) });
     const live = await res.json();
-    return scheduleLines({ veckoschema: live.veckoschema.grupper, tavlingsschema: live.tavlingsschema.grupper });
+    const lines = scheduleLines({ veckoschema: live.veckoschema.grupper, tavlingsschema: live.tavlingsschema.grupper });
+    lines.pausat = live.pausat;
+    return lines;
   } catch {
     return null;
   }
@@ -85,6 +87,10 @@ export default async (req) => {
   const ok = !sheet.fel.length;
   const published = url.searchParams.get('publicerat');
   const parts = [`<h1>${TITLE}</h1><p>Förhandsvisning av schemat som det står i Google-arket just nu (hämtat ${time()}).</p>`];
+
+  if (live?.pausat) {
+    parts.push(`<div class="box bad"><p><strong>Schemat är pausat på hemsidan.</strong> Där står just nu "${escapeHtml(live.pausat.rubrik)}" i stället för passen. Att publicera arket ändrar inte det. Be Jon ta bort pausen (<code>pausat</code> i src/data/schema.yaml) när det nya schemat ska synas.</p></div>`);
+  }
 
   if (published) {
     parts.push(`<div class="box good"><p><strong>Publiceringen startades kl. ${escapeHtml(published)}.</strong> Hemsidan är uppdaterad om ett par minuter. Ladda om den här sidan efter det: då ska listan över ändringar vara tom.</p></div>`);

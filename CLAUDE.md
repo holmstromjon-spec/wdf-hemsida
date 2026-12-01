@@ -24,7 +24,7 @@ Ny version av https://wilsondancefactory.se. Den gamla sajten är byggd i WordPr
 | Kontakt, öppettider, sociala medier, värdegrundscitat, Trustindex-ID | `src/data/site.yaml` |
 | Priser, presentkort, prisvillkor | `src/data/priser.yaml` |
 | Veckoschema och tävlingsschema (passen och grupprubrikerna) | **Google-arket**, fliken "Hemsida schema". Kunden publicerar själv via `/admin/schema/` (se **Schemat** nedan) |
-| Introtexterna till schemat | `src/data/schema.yaml` |
+| Introtexterna till schemat, och `pausat` (döljer schemat mellan terminerna och visar en text i stället, även på startsidan och med en varning på /admin/schema/) | `src/data/schema.yaml` |
 | Termin (rubrik, datum, öppnar-text) | `src/data/termin.yaml` |
 | Bokningsvillkor på Anmälan | `src/data/bokningsvillkor.yaml` |
 | Butik: öppen/stängd, rött kampanjband (`kampanj`, döljs själv efter `till`), produkter, priser, storlekar | `src/data/butik.yaml` (bilder i `src/assets/images/butik/`: kvadratiska, vit bakgrund och utan inbränd text, eftersom namn och pris visas på kortet. Nya bilder från Jon har namn och pris i en grå ruta. Kör `node scripts/crop-shop-images.mjs <fil>`, som beskär till produkten.) |

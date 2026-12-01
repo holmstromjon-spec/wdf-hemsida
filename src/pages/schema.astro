@@ -30,21 +30,34 @@ import head from '../assets/images/galleri/dsc03371.jpg';
     </div>
   </section>
 
-  <section class="section on-light" aria-labelledby="vecka">
-    <div class="container">
-      <h2 id="vecka">Schema</h2>
-      <p class="intro muted">{schema.veckoschema.intro}</p>
-      <ScheduleGroups grupper={schema.veckoschema.grupper} />
-    </div>
-  </section>
+  {schema.pausat ? (
+    <section class="section on-light" aria-labelledby="vecka">
+      <div class="container paused">
+        <h2 id="vecka">{schema.pausat.rubrik}</h2>
+        {schema.pausat.text && <p class="lead">{schema.pausat.text}</p>}
+        <!-- Keeps the old #tavlingsschema anchor working while the schedule is hidden. -->
+        <span id="tavlingsschema"></span>
+      </div>
+    </section>
+  ) : (
+    <>
+      <section class="section on-light" aria-labelledby="vecka">
+        <div class="container">
+          <h2 id="vecka">Schema</h2>
+          <p class="intro muted">{schema.veckoschema.intro}</p>
+          <ScheduleGroups grupper={schema.veckoschema.grupper} />
+        </div>
+      </section>
 
-  <section id="tavlingsschema" class="section" aria-labelledby="tavling">
-    <div class="container">
-      <h2 id="tavling">Tävlingsschema</h2>
-      <p class="intro muted">{schema.tavlingsschema.intro}</p>
-      <ScheduleGroups grupper={schema.tavlingsschema.grupper} />
-    </div>
-  </section>
+      <section id="tavlingsschema" class="section" aria-labelledby="tavling">
+        <div class="container">
+          <h2 id="tavling">Tävlingsschema</h2>
+          <p class="intro muted">{schema.tavlingsschema.intro}</p>
+          <ScheduleGroups grupper={schema.tavlingsschema.grupper} />
+        </div>
+      </section>
+    </>
+  )}
 </BaseLayout>
 
 <style>
@@ -54,4 +67,6 @@ import head from '../assets/images/galleri/dsc03371.jpg';
   .book { padding: 2rem; border-radius: var(--radius); }
   @media (min-width: 64rem) { .term-grid { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
   .intro { margin: 0.5rem 0 2rem; }
+  .paused { text-align: center; padding-block: 2rem; display: grid; gap: 1rem; justify-items: center; }
+  .paused .lead { max-width: 40rem; margin: 0; }
 </style>
