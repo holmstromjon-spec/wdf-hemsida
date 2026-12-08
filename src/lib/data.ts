@@ -39,6 +39,14 @@ export const site = load(
     citat: z.object({ text: z.string(), namn: z.string(), titel: z.string() }),
     trustindex_widget: z.string().regex(/^[a-zA-Z0-9]*$/, 'bara bokstäver och siffror'),
     dans_se: z.object({ shop: z.url(), script: z.url() }),
+    // Red band at the top of Kontakt (e.g. office closed), shown through the "till" date.
+    stangt: z
+      .object({
+        rubrik: z.string(),
+        text: z.string().optional(),
+        till: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'datum som ÅÅÅÅ-MM-DD'),
+      })
+      .optional(),
   }),
 );
 

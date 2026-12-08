@@ -21,7 +21,7 @@ Ny version av https://wilsondancefactory.se. Den gamla sajten är byggd i WordPr
 ## Ändra innehåll
 | Vad | Fil |
 |---|---|
-| Kontakt, öppettider, sociala medier, värdegrundscitat, Trustindex-ID | `src/data/site.yaml` |
+| Kontakt, öppettider, sociala medier, värdegrundscitat, Trustindex-ID, rött band överst på Kontakt (`stangt`, t.ex. "Kontoret har stängt …", döljs själv efter `till`; samma komponent `NoticeBand.astro` som butikens kampanjband) | `src/data/site.yaml` |
 | Priser, presentkort, prisvillkor | `src/data/priser.yaml` |
 | Veckoschema och tävlingsschema (passen och grupprubrikerna) | **Google-arket**, fliken "Hemsida schema". Kunden publicerar själv via `/admin/schema/` (se **Schemat** nedan) |
 | Introtexterna till schemat, och `pausat` (döljer schemat mellan terminerna och visar en text i stället, även på startsidan och med en varning på /admin/schema/) | `src/data/schema.yaml` |

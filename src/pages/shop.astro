@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
+import NoticeBand from '../components/NoticeBand.astro';
 import { butik } from '../lib/data';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/butik/*', { eager: true });
@@ -12,11 +13,6 @@ const bild = (name: string) => {
   return hit.default;
 };
 const kr = (n: number) => `${n.toLocaleString('sv-SE')} kr`;
-// The campaign band is shown through the end of its last day (Swedish time). It is left out of
-// builds after that, and a small script hides it in the browser in case no build has run since.
-const kampanj = butik.kampanj;
-const kampanjSlut = kampanj ? `${kampanj.till}T23:59:59+01:00` : '';
-const visaKampanj = kampanj && Date.now() <= Date.parse(kampanjSlut);
 ---
 
 <BaseLayout
@@ -27,14 +23,7 @@ const visaKampanj = kampanj && Date.now() <= Date.parse(kampanjSlut);
     {butik.meddelande && <p class="notice">{butik.meddelande}</p>}
   </PageHead>
 
-  {visaKampanj && (
-    <aside class="campaign" data-campaign data-until={kampanjSlut}>
-      <div class="container">
-        <p class="campaign-title">{kampanj!.rubrik}</p>
-        {kampanj!.text && <p class="campaign-text">{kampanj!.text}</p>}
-      </div>
-    </aside>
-  )}
+  <NoticeBand band={butik.kampanj} />
 
   <section class="section" aria-labelledby="produkter">
     <div class="container">
@@ -127,9 +116,6 @@ const visaKampanj = kampanj && Date.now() <= Date.parse(kampanjSlut);
 </BaseLayout>
 
 <script>
-  const campaign = document.querySelector<HTMLElement>('[data-campaign]');
-  if (campaign && Date.now() > Date.parse(campaign.dataset.until!)) campaign.remove();
-
   const form = document.querySelector<HTMLFormElement>('[data-order-form]');
   if (form) {
     const totalEl = form.querySelector('[data-total]')!;
@@ -189,10 +175,6 @@ const visaKampanj = kampanj && Date.now() <= Date.parse(kampanjSlut);
 
 <style>
   .notice { font-weight: 500; font-style: italic; }
-  .campaign { background: var(--red); color: var(--white); padding-block: 1.25rem; text-align: center; }
-  .campaign p { margin: 0; }
-  .campaign-title { font-size: var(--fs-lead); font-weight: 500; }
-  .campaign-text { margin-top: 0.25rem !important; opacity: 0.92; }
   .intro { margin: 0.5rem 0 2rem; max-width: 52ch; }
   .products { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Fixed column counts so the seven products split evenly (4 + 3 on desktop, not 5 + 2). */

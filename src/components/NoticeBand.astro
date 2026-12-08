@@ -1,0 +1,33 @@
+---
+// Red notice band (shop campaign, closed-office notice on Kontakt). Shown through the end of its
+// last day (Swedish time): it is left out of builds after that, and a small script hides it in
+// the browser in case no build has run since.
+interface Props {
+  band?: { rubrik: string; text?: string; till: string };
+}
+const { band } = Astro.props;
+const slut = band ? `${band.till}T23:59:59+01:00` : '';
+const visa = band && Date.now() <= Date.parse(slut);
+---
+
+{visa && (
+  <aside class="band" data-notice-band data-until={slut}>
+    <div class="container">
+      <p class="band-title">{band!.rubrik}</p>
+      {band!.text && <p class="band-text">{band!.text}</p>}
+    </div>
+  </aside>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-notice-band]').forEach((el) => {
+    if (Date.now() > Date.parse(el.dataset.until!)) el.remove();
+  });
+</script>
+
+<style>
+  .band { background: var(--red); color: var(--white); padding-block: 1.25rem; text-align: center; }
+  .band p { margin: 0; }
+  .band-title { font-size: var(--fs-lead); font-weight: 500; }
+  .band-text { margin-top: 0.25rem !important; opacity: 0.92; }
+</style>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import Reviews from '../components/Reviews.astro';
 import Icon from '../components/Icon.astro';
+import NoticeBand from '../components/NoticeBand.astro';
 import { site } from '../lib/data';
 import head from '../assets/images/miljo/miljo-1.jpg';
 ---
@@ -12,6 +13,7 @@ import head from '../assets/images/miljo/miljo-1.jpg';
   description="Kontakta Wilson Dance Factory: info@wilsondancefactory.se, 042-13 14 08, Kapplöpningsgatan 6 i Helsingborg."
 >
   <PageHead title="Kontakta oss" image={head} />
+  <NoticeBand band={site.stangt} />
 
   <section class="section">
     <div class="container grid">

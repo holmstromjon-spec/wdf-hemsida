@@ -50,3 +50,9 @@ dans_se:
   # laddas filtren från /api/shop_filter.js, som webbläsare blockerar (omdirigeringen saknar CORS).
   # Från den här adressen hämtas filtren från samma mapp, där CORS fungerar.
   script: https://dans.se/files/prod/js/lib.js
+
+# Rött band överst på Kontakt (till exempel när kontoret har stängt). Det visas till och med dagen
+# i "till" och försvinner sedan av sig självt. Ta bort blocket, eller byt text och datum nästa gång.
+stangt:
+  rubrik: "Kontoret har stängt 14 december – 3 januari"
+  till: "2027-01-03"
