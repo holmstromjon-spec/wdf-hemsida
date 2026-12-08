@@ -5,9 +5,9 @@ meddelande: "Butiken har sommaruppehåll mellan 15/6-1/8"
 # Rött band överst på butikssidan (t.ex. sista dag för julbeställningar). Visas till och med
 # datumet i "till" och försvinner sedan av sig självt. Ta bort hela blocket, eller byt datum och text nästa år.
 kampanj:
-  rubrik: "🎄 Sista dag för julbeställningar: 6 december"
-  text: "Beställ senast söndag 6/12, så hinner vi trycka namnet till jul."
-  till: "2026-12-06"
+  rubrik: "🎄 Sista beställningsdag i år: 31 december"
+  text: "Beställ senast torsdag 31/12."
+  till: "2026-12-31"
 stangt_meddelande: "Butiken är stängd och inga beställningar kan göras. Vi kommer öppna snart igen!"
 
 namntryck_max: 12
