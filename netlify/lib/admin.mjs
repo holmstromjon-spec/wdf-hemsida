@@ -38,7 +38,7 @@ export function guard(req, title) {
 
 export const respond = html;
 
-const nav = `<nav><a href="/admin/schema/">Schema</a><a href="/admin/bestallningar/">Beställningar</a><a href="/admin/ansokningar/">Jobbansökningar</a><a href="/">Till hemsidan</a></nav>`;
+const nav = `<nav><a href="/admin/redigera/">Ändra hemsidan</a><a href="/admin/schema/">Schema</a><a href="/admin/bestallningar/">Beställningar</a><a href="/admin/ansokningar/">Jobbansökningar</a><a href="/">Till hemsidan</a></nav>`;
 
 export const page = (title, body, style = '') => `<!doctype html><html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
@@ -50,6 +50,7 @@ export const page = (title, body, style = '') => `<!doctype html><html lang="sv"
   table{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}
   th,td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid #e2e0e0}
   th{background:#201f1f;color:#fff;font-weight:500}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .ok{color:#1d7a3a} .fel{color:#c42a20;font-weight:600}
   ${style}
 </style></head><body>${nav}${body}</body></html>`;

@@ -49,8 +49,8 @@ src/
   styles/global.css # tokens, typografi, knappar, kort, rörelse
 public/fonts/       # Outfit (Google Fonts, OFL, self-hostad)
 public/video/       # startsidans video (npm run compress-video)
-netlify/functions/  # order.mjs (beställningsmejl via Resend), bestallningar.mjs och schema-admin.mjs (/admin/)
-netlify/lib/        # orders.mjs (Blobs), admin.mjs (lösenord och sidmall för /admin/)
+netlify/functions/  # order.mjs (beställningsmejl via Resend), bestallningar.mjs, schema-admin.mjs och redigera.mjs (/admin/)
+netlify/lib/        # orders.mjs (Blobs), admin.mjs (lösenord och sidmall för /admin/), editor.mjs + github.mjs (chatten)
 scripts/            # import-images.mjs, check-urls.mjs, test-order.mjs, test-schema.mjs
 uploads/            # rå WordPress-export – ENDAST källa, ignoreras av Git
 ```
@@ -85,11 +85,25 @@ uploads/            # rå WordPress-export – ENDAST källa, ignoreras av Git
 - **Swish-betalning med allt ifyllt** (sedan 2026-11-05, `netlify/lib/swish.mjs`): kundens orderbekräftelse har en Swish-QR-kod som inbäddad bild (`cid:swish-qr`), skapad med Swish egen tjänst `mpc.getswish.net/qrg-swish/api/v1/prefilled`. Nummer, belopp och ordernummer är låsta i koden (`C1234531604;<belopp>;<order>;0`). Mejlet har också knappen "Betala med Swish". Den länkar till `/swish/betala?order=…`, som skickar vidare till `swish://payment?data=…` och öppnar appen i mobilen. Tacksidan visar samma knapp och QR-koden från `/swish/qr?order=…` (QR-koden döljs i mobilen). Båda adresserna (`netlify/functions/swish.mjs`) tar beloppet från den sparade ordern, aldrig från URL:en. Om Swish QR-tjänst inte svarar skickas mejlet utan kod, och nummer och ordernummer står alltid kvar som text.
 - **Varje order sparas innan mejlen skickas** (Netlify Blobs, store `orders`, `netlify/lib/orders.mjs`). Om sparandet misslyckas får kunden ett fel, aldrig en bekräftelse. Misslyckade mejl sparas som status på ordern, och tacksidan säger då ärligt att bekräftelsemejlet inte gick fram. Infört 2026-10-21, efter att en riktig hoodie-order bara fanns som mejl och mejlet till info@ fastnade i Loopias spamfilter (Resend sa "Delivered").
 - **Orderlistan:** https://wilsondancefactory.se/admin/bestallningar/ (`netlify/functions/bestallningar.mjs`). Lösenordet ligger i `ADMIN_PASSWORD` och gäller för alla sidor under `/admin/` (det äldre namnet `ORDERS_PASSWORD` fungerar också). Användarnamnet kan vara vad som helst. Här ser receptionen alla beställningar med mejlstatus och matchar Swish mot ordernumret. Ordrar från före 2026-10-21 finns bara i Resends logg (resend.com/emails). På sidan finns en **Radera**-knapp per order (för tester och avbeställningar) och formuläret **"Lägg till en order manuellt"** (för ordrar från receptionen eller från tiden före listan; inga mejl skickas, och ordern visas som "Manuellt inlagd"). Kunduppgifter läggs alltså in via sidan och aldrig i koden.
-- **Miljövariabler** (Netlify → Site configuration → Environment variables, aldrig i repot): `RESEND_API_KEY`, `ORDER_FROM` (`Wilson Dance Factory <order@wilsondancefactory.se>`), `ORDER_TO` (standard info@; flera adresser kommaseparerade), `ADMIN_PASSWORD` (adminsidorna), `JOBS_TO` (jobbansökningar, standard info@), `SCHEMA_BUILD_HOOK` (build hooken som Publicera på `/admin/schema/` anropar), `ORDER_DRY_RUN=1` för att bara logga. Se `.env.example`.
+- **Miljövariabler** (Netlify → Site configuration → Environment variables, aldrig i repot): `RESEND_API_KEY`, `ORDER_FROM` (`Wilson Dance Factory <order@wilsondancefactory.se>`), `ORDER_TO` (standard info@; flera adresser kommaseparerade), `ADMIN_PASSWORD` (adminsidorna), `JOBS_TO` (jobbansökningar, standard info@), `SCHEMA_BUILD_HOOK` (build hooken som Publicera på `/admin/schema/` anropar), `ANTHROPIC_API_KEY` och `GITHUB_TOKEN` (chatten på `/admin/redigera/`, se nedan), `ORDER_DRY_RUN=1` för att bara logga. Se `.env.example`.
 - **Mottagare sedan 2026-10-22:** `ORDER_TO=reception@wilsondancefactory.se` (Pauls önskan, eftersom han läser receptionens inkorg). Jobbansökningarna går fortfarande till info@. Mejl från order@ hamnade i papperskorgen eller skräpposten hos Loopia, eftersom de skickas från vår egen domän via en extern server. Därför är `order@wilsondancefactory.se` **vitlistad i Loopias antispam för både reception@ och info@** (kundzonen → E-post → adressen → Antispam). Lägg till samma vitlistning om en ny mottagare läggs till. Verifierat med en testorder: den hamnar i inkorgen.
 - **E-posttjänst:** Resend, region EU (eu-west-1), domänen `wilsondancefactory.se`. Resends DNS-poster ligger på `send` och `resend._domainkey` och rör inte Loopias MX eller SPF för info@. DNS ligger hos Loopia, och Jon lägger in posterna. Se `PUBLICERING.md`.
 - **Jobba hos oss** (formulär sedan 2026-10-21; Jon ändrade beslut 3): `/jobba-hos-oss/#jobba` skickar till `netlify/functions/ansokan.mjs`. Fälten är namn, e-post, telefon, ålder, erfarenhet, motivering, högst 3 bilagor på totalt 4 MB (PDF, Word eller bild) och ett obligatoriskt samtycke. Ansökan **sparas först** (Blobs, store `ansokningar`, `netlify/lib/applications.mjs`). Därefter mejlas den till `JOBS_TO` (standard info@) med bilagorna, och den sökande får ett kvitto. Tacksidan är `/tack-ansokan/`.
 - **Ansökningslistan:** https://wilsondancefactory.se/admin/ansokningar/ (samma lösenord). Här finns nedladdning av bilagor och en knapp för att radera. Ansökningar **raderas automatiskt efter 6 månader** (`ansokningar-rensa.mjs` körs dagligen, och rensning sker även när listan öppnas), vilket integritetspolicyn lovar.
+
+## Ändra hemsidan via chatt (`/admin/redigera/`, sedan 2026-12-08)
+- Paul (och andra med adminlösenordet) skriver till Claude vad som ska ändras, till exempel "byt bilden på Disco" eller "ändra öppettiderna". Claude ändrar i ett **utkast** (Netlify Blobs, store `redigera`). Sidan visar varje ändrad rad före och efter, och nya bilder. Inget syns på sajten förrän någon trycker **Publicera**. Då committas hela utkastet som en commit till `main` via GitHubs API, och Netlify bygger som vanligt. Därefter kollar sidan `/version.json` (commit från `COMMIT_REF`) tills sajten är byggd. Om det inte händer inom 8 minuter står det att bygget kan ha misslyckats och att man ska höra av sig till Jon.
+- Koden finns i `netlify/functions/redigera.mjs` (sidan och API:t), `netlify/lib/editor.mjs` (verktyg, regler, instruktioner till Claude, utkastet) och `netlify/lib/github.mjs`. Testerna körs med `npm run test-redigera`, med Claude och GitHub simulerade.
+- **Skydden sitter i koden, inte bara i instruktionerna:**
+  - Bara datafilerna i `src/data/`, innehållet i `src/content/{instruktorer,dansstilar,aktuellt}/`, `src/texter/` och `.jpg`-foton i `src/assets/images/<mapp>/` får ändras. Mappen `brand` är undantagen. Kod, design, `netlify/` och `CLAUDE.md` går varken att läsa eller ändra.
+  - Varje ändring kontrolleras med samma regler som bygget (`src/lib/data-schemas.mjs`, som `data.ts` också använder), plus innehållsfilernas block och att bilderna finns. Kontrollen görs innan ändringen hamnar i utkastet och igen vid Publicera.
+  - Publicering skriver aldrig över om någon annan har pushat under tiden.
+- Bilder skalas ner i webbläsaren, till högst 2000 px för sajten och 1000 px för Claude att titta på. Butiksbilder måste fortfarande vara kvadratiska med vit bakgrund, och det står i instruktionerna.
+- **Modell:** `claude-opus-5-5` med effort `medium`, `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) och prompt caching. En funktion får köra i 60 sekunder. Därför startas nya anrop bara under de första 18 sekunderna, och webbläsaren skickar `continue` tills Claude är klar. Kostnaden är ungefär 1–5 kr per ändring. Ett månadstak sätts på console.anthropic.com.
+- **Aktivering (Jon):**
+  - `ANTHROPIC_API_KEY`: skapa nyckeln på console.anthropic.com och sätt ett månadstak där.
+  - `GITHUB_TOKEN`: skapa en fine-grained token (github.com → Settings → Developer settings → Fine-grained tokens) för bara `wdf-hemsida`, med behörigheten Contents: Read and write. Den kan högst gälla ett år, så **förnya den innan den går ut**.
+  - Lägg in båda i Netlify. Utan dem visar sidan "inte aktiverad".
 
 ## Arbetssätt
 - Allt innehåll på sajten är på **svenska**. Kod, variabelnamn och commit-meddelanden får vara på engelska.
@@ -108,6 +122,7 @@ npm run check-urls     # alla gamla URL:er, ankare och interna länkar (efter bu
 npm run test-order     # testar beställningsfunktionen utan att skicka mejl (efter build)
 npm run test-schema    # testar schemaimporten från Google-arket och /admin/schema/
 npm run test-ansokan   # testar jobbformulärets funktion och /admin/ansokningar/
+npm run test-redigera  # testar chatten på /admin/redigera/ (Claude och GitHub simulerade)
 npm run import-images  # plockar ut och optimerar bilder från uploads/
 ```
 
