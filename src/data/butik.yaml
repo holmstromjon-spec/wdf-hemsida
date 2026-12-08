@@ -6,7 +6,7 @@ meddelande: "Butiken har sommaruppehåll mellan 15/6-1/8"
 # datumet i "till" och försvinner sedan av sig självt. Ta bort hela blocket, eller byt datum och text nästa år.
 kampanj:
   rubrik: "🎄 Sista beställningsdag i år: 31 december"
-  text: "Beställ senast torsdag 31/12."
+  text: "Ordrar lagda från och med nu till 31:e december kommer att bli levererade i början på 2027."
   till: "2026-12-31"
 stangt_meddelande: "Butiken är stängd och inga beställningar kan göras. Vi kommer öppna snart igen!"
 
